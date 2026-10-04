@@ -9,12 +9,15 @@ export PATH="/Users/nillsvanlimbeek/.local/bin/:$PATH"
 
 # nvim
 alias vim=nvim
+alias lazy-nvim='NVIM_APPNAME="lazy-nvim" nvim'
+alias minimax="NVIM_APPNAME=nvim-minimax nvim"
 
 # starship
 eval "$(starship init zsh)" 
 
 # eza -> better ls
-alias ls="eza --color=always --long --git --no-filesize --icons=always --no-time --no-user --no-permissions"
+# alias ls="eza --color=always --long --git --no-filesize --icons=always --no-time --no-user --no-permissions"
+alias ls="eza --color=always --long --git --icons=always --header"
 
 # zoxide -> better cd
 eval "$(zoxide init zsh)"
@@ -25,3 +28,49 @@ eval "$(fzf --zsh)"
 
 # zsh autocomplete
 source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+# Change directory aliases
+alias home='cd ~'
+alias cd..='cd ..'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias .....='cd ../../../..'
+
+# Search command line history
+alias h="history | grep "
+
+# bun completions
+[ -s "/Users/nillsvanlimbeek/.bun/_bun" ] && source "/Users/nillsvanlimbeek/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+export PATH="/opt/homebrew/lib/ruby/gems/4.0.0/bin:$PATH"
+export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
+
+# Added by Antigravity
+export PATH="/Users/nillsvanlimbeek/.antigravity/antigravity/bin:$PATH"
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+# Android
+export ANDROID_HOME=$HOME/Library/Android/sdk
+export PATH=$PATH:$ANDROID_HOME/emulator
+export PATH=$PATH:$ANDROID_HOME/platform-tools
+export JAVA_HOME=/Applications/Android\ Studio.app/Contents/jbr/Contents/Home
+
+
+# Herd injected PHP 8.4 configuration.
+export HERD_PHP_84_INI_SCAN_DIR="/Users/nillsvanlimbeek/Library/Application Support/Herd/config/php/84/"
+
+
+# Herd injected PHP binary.
+export PATH="/Users/nillsvanlimbeek/Library/Application Support/Herd/bin/":$PATH
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/nillsvanlimbeek/.lmstudio/bin"
+# End of LM Studio CLI section
+
