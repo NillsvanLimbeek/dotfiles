@@ -30,7 +30,7 @@ config.window_padding = {
 config.force_reverse_video_cursor = true
 
 -- background opacity
-config.window_background_opacity = 0.915
+config.window_background_opacity = 0.9
 
 -- hide mac toolbar
 config.window_decorations = "RESIZE"
