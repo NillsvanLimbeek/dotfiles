@@ -51,14 +51,17 @@ cursor-style = block
 cursor-style-blink = false
 cursor-text = 000000
 
-font-family = GeistMono NFM SemiBold
+font-family = GeistMono Nerd Font
+font-style = SemiBold
+font-size = 13
 # font-family = CaskaydiaCove NFM SemiBold
 
 window-decoration = none
 macos-titlebar-style = hidden
 
-window-padding-x = 2
-window-padding-y = 2
+window-padding-x = 10
+window-padding-y = 4
 window-padding-balance = true
 
-keybind = alt+l=ignore
+# Send Option as Alt so Zellij's Alt+... bindings work
+macos-option-as-alt = true
