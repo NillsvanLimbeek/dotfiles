@@ -268,6 +268,28 @@ nmap_leader('lt', '<Cmd>lua vim.lsp.buf.type_definition()<CR>', 'Type definition
 
 xmap_leader('lf', '<Cmd>lua require("conform").format()<CR>', 'Format selection')
 
+-- Copy the diagnostics on the cursor line (with file, line and source code) to
+-- the system clipboard, ready to paste into an agent/terminal.
+nmap_leader('ly', function()
+  local buf = vim.api.nvim_get_current_buf()
+  local lnum = vim.api.nvim_win_get_cursor(0)[1] - 1
+  local diags = vim.diagnostic.get(buf, { lnum = lnum })
+  if #diags == 0 then return vim.notify('No diagnostics on this line', vim.log.levels.INFO) end
+
+  local file = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(buf), ':.')
+  local code = vim.api.nvim_buf_get_lines(buf, lnum, lnum + 1, false)[1] or ''
+  local out = {}
+  for _, d in ipairs(diags) do
+    local sev = vim.diagnostic.severity[d.severity]
+    local src = d.source and (' [' .. d.source .. (d.code and (' ' .. d.code) or '') .. ']') or ''
+    table.insert(out, ('%s:%d:%d %s%s: %s'):format(file, d.lnum + 1, d.col + 1, sev, src, d.message))
+  end
+  table.insert(out, '> ' .. vim.trim(code))
+
+  vim.fn.setreg('+', table.concat(out, '\n'))
+  vim.notify(('Copied %d diagnostic(s)'):format(#diags))
+end, 'Copy diagnostics (line)')
+
 -- m is for 'Map'. Common usage:
 -- - `<Leader>mt` - toggle map from 'mini.map' (closed by default)
 -- - `<Leader>mf` - focus on the map for fast navigation
