@@ -10,7 +10,7 @@ export PATH="/Users/nillsvanlimbeek/.local/bin/:$PATH"
 # nvim
 alias vim=nvim
 alias lazy-nvim='NVIM_APPNAME="lazy-nvim" nvim'
-alias minimax="NVIM_APPNAME=nvim-minimax nvim"
+export NVIM_APPNAME=nvim-minimax
 
 # starship
 eval "$(starship init zsh)" 
