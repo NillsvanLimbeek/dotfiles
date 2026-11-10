@@ -558,7 +558,17 @@ now(function()
       },
     },
     input = {},
-    lazygit = {},
+    lazygit = {
+      -- The default 'nvim-remote' preset opens files with `--remote-tab`, which
+      -- creates a tabpage per file and makes 'mini.tabline' show a "Tabs" entry.
+      -- Use plain `--remote` so files open as buffers in the current tabpage.
+      config = {
+        os = {
+          edit = '[ -z "$NVIM" ] && (nvim -- {{filename}}) || (nvim --server "$NVIM" --remote-send "<C-\\\\><C-n>:close<CR>" && nvim --server "$NVIM" --remote {{filename}})',
+          editAtLine = '[ -z "$NVIM" ] && (nvim +{{line}} -- {{filename}}) || (nvim --server "$NVIM" --remote-send "<C-\\\\><C-n>:close<CR>" && nvim --server "$NVIM" --remote {{filename}} && nvim --server "$NVIM" --remote-send ":{{line}}<CR>")',
+        },
+      },
+    },
     scroll = {},
     statuscolumn = {},
     explorer = {},
