@@ -1,0 +1,117 @@
+{
+  "profiles" : [
+    {
+      "id" : "7FEAECB6-0030-4184-82DD-1220B63DD9C1",
+      "name" : "Default",
+      "workspaces" : [
+        {
+          "apps" : [
+            {
+              "bundleIdentifier" : "com.github.wez.wezterm",
+              "iconPath" : "/Applications/WezTerm.app/Contents/Resources/terminal.icns",
+              "name" : "WezTerm"
+            },
+            {
+              "bundleIdentifier" : "com.mitchellh.ghostty",
+              "iconPath" : "/Applications/Ghostty.app/Contents/Resources/Ghostty.icns",
+              "name" : "Ghostty"
+            }
+          ],
+          "display" : "Built-in Retina Display",
+          "id" : "8A7D7061-0452-4494-B207-84964E30EBCF",
+          "name" : "Coding",
+          "shortcut" : "opt+p",
+          "symbolIconName" : "apple.terminal"
+        },
+        {
+          "apps" : [
+            {
+              "bundleIdentifier" : "app.zen-browser.zen",
+              "iconPath" : "/Applications/Zen.app/Contents/Resources/firefox.icns",
+              "name" : "Zen"
+            },
+            {
+              "bundleIdentifier" : "com.google.Chrome",
+              "iconPath" : "/Applications/Google Chrome.app/Contents/Resources/app.icns",
+              "name" : "Google Chrome"
+            }
+          ],
+          "display" : "Built-in Retina Display",
+          "id" : "26F9A80D-0FAA-49E2-A4D2-19CCCF197C6F",
+          "name" : "Browser",
+          "shortcut" : "opt+o",
+          "symbolIconName" : "globe"
+        },
+        {
+          "apps" : [
+            {
+              "bundleIdentifier" : "md.obsidian",
+              "iconPath" : "/Applications/Obsidian.app/Contents/Resources/icon.icns",
+              "name" : "Obsidian"
+            },
+            {
+              "bundleIdentifier" : "com.anthropic.claudefordesktop",
+              "iconPath" : "/Applications/Claude.app/Contents/Resources/electron.icns",
+              "name" : "Claude"
+            }
+          ],
+          "display" : "Built-in Retina Display",
+          "id" : "9C1020A1-B5EB-4BD4-B0E3-26A26E179568",
+          "name" : "Notes",
+          "shortcut" : "opt+i",
+          "symbolIconName" : "applepencil.and.scribble"
+        },
+        {
+          "apps" : [
+            {
+              "bundleIdentifier" : "com.spotify.client",
+              "iconPath" : "/Applications/Spotify.app/Contents/Resources/Icon.icns",
+              "name" : "Spotify"
+            }
+          ],
+          "display" : "Built-in Retina Display",
+          "id" : "B9284ABF-495D-4358-AD58-99655B718FEF",
+          "name" : "Spotify",
+          "shortcut" : "opt+y",
+          "symbolIconName" : "music.note.list"
+        },
+        {
+          "apps" : [
+            {
+              "bundleIdentifier" : "com.tinyspeck.slackmacgap",
+              "iconPath" : "/Applications/Slack.app/Contents/Resources/electron.icns",
+              "name" : "Slack"
+            },
+            {
+              "bundleIdentifier" : "net.whatsapp.WhatsApp",
+              "iconPath" : "/Applications/WhatsApp.app/Contents/Resources/AppIconCatalystRelease.icns",
+              "name" : "‎WhatsApp"
+            },
+            {
+              "bundleIdentifier" : "com.microsoft.teams2",
+              "iconPath" : "/Applications/Microsoft Teams.app/Contents/Resources/AppIcon.icns",
+              "name" : "Microsoft Teams"
+            }
+          ],
+          "display" : "Built-in Retina Display",
+          "id" : "B7092400-49B6-47DA-A8B8-0DDF969E78CD",
+          "name" : "Social",
+          "shortcut" : "opt+u",
+          "symbolIconName" : "bubble"
+        },
+        {
+          "apps" : [
+            {
+              "bundleIdentifier" : "com.microsoft.VSCode",
+              "iconPath" : "/Applications/Visual Studio Code.app/Contents/Resources/Code.icns",
+              "name" : "Code"
+            }
+          ],
+          "display" : "Built-in Retina Display",
+          "id" : "CE4AEC52-F3F7-4DC7-8543-27FD7F51CD19",
+          "name" : "VsCode"
+        }
+      ]
+    }
+  ]
+}
