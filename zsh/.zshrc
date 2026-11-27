@@ -9,7 +9,6 @@ export PATH="/Users/nillsvanlimbeek/.local/bin/:$PATH"
 
 # nvim
 alias vim=nvim
-alias lazy-nvim='NVIM_APPNAME="lazy-nvim" nvim'
 export NVIM_APPNAME=nvim-minimax
 
 # starship

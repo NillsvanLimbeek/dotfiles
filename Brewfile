@@ -1,7 +1,6 @@
 tap "anomalyco/tap", "https://github.com/anomalyco/homebrew-tap.git"
 tap "felixkratz/formulae", "https://github.com/FelixKratz/homebrew-formulae"
 tap "jesseduffield/lazygit"
-tap "nikitabobko/tap"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Multi-shell multi-command argument completer
@@ -54,7 +53,6 @@ brew "zoxide"
 brew "zsh-autosuggestions"
 # Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
-cask "aerospace"
 # Virtual workspace manager
 cask "flashspace"
 cask "font-hack-nerd-font"
