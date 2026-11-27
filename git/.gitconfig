@@ -1,0 +1,33 @@
+[user]
+	name = Nills van Limbeek
+	email = nills.van.limbeek@live.nl
+
+[core]
+    pager = delta
+
+[merge]
+    conflictStyle = zdiff3
+
+[delta]
+    features = decorations
+    navigate = true
+    light = false
+    minus-style                   = bold red
+    minus-non-emph-style          = bold red
+    minus-emph-style              = bold reverse red
+    minus-empty-line-marker-style = normal "#3f0001"
+    plus-style                    = bold green
+    plus-non-emph-style           = bold green
+    plus-emph-style               = bold reverse green
+    line-number                   = true
+
+[delta "interactive"]
+    keep-plus-minus-markers = false
+
+[delta "decorations"]
+    commit-decoration-style = bold yellow box ul
+    file-style = bold yellow ul
+    file-decoration-style = none
+    hunk-header-decoration-style = cyan box ul
+[http]
+	cookiefile = /Users/nillsvanlimbeek/.gitcookies
