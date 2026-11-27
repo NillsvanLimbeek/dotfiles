@@ -1,0 +1,3 @@
+[submodule "nvim-minimax/.config/nvim-minimax"]
+	path = nvim-minimax/.config/nvim-minimax
+	url = https://github.com/NillsvanLimbeek/nvim-config.git
