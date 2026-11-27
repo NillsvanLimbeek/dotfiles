@@ -19,10 +19,6 @@ eval "$(starship init zsh)"
 # alias ls="eza --color=always --long --git --no-filesize --icons=always --no-time --no-user --no-permissions"
 alias ls="eza --color=always --long --git --icons=always --header"
 
-# zoxide -> better cd
-eval "$(zoxide init zsh)"
-alias cd="z"
-
 # fzf
 eval "$(fzf --zsh)"
 
@@ -74,3 +70,11 @@ export PATH="/Users/nillsvanlimbeek/Library/Application Support/Herd/bin/":$PATH
 export PATH="$PATH:/Users/nillsvanlimbeek/.lmstudio/bin"
 # End of LM Studio CLI section
 
+
+# Vite+ bin (https://viteplus.dev)
+. "$HOME/.config/vite-plus/env"
+
+# Keep zoxide at the end of this file
+# zoxide -> better cd
+eval "$(zoxide init zsh)"
+alias cd="z"
