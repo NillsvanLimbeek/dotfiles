@@ -472,7 +472,7 @@ now_if_args(function()
   -- Use `:h vim.lsp.enable()` to automatically enable language server based on
   -- the rules provided by 'nvim-lspconfig'.
   -- Use `:h vim.lsp.config()` or 'after/lsp/' directory to configure servers.
-  vim.lsp.enable({ 'lua_ls', 'vtsls', 'vue_ls', 'eslint', 'tailwindcss', 'jsonls' })
+  vim.lsp.enable({ 'lua_ls', 'vtsls', 'vue_ls', 'eslint', 'tailwindcss', 'jsonls', 'biome' })
 end)
 
 -- Diagnostics =================================================================
@@ -878,7 +878,11 @@ later(function()
       -- Allow formatting from LSP server if no dedicated formatter is available
       lsp_format = 'fallback',
     },
-    format_on_save = { timeout_ms = 500, lsp_format = 'fallback' },
+    -- Skipped in Biome projects; '<Leader>lf' still formats on demand.
+    format_on_save = function(bufnr)
+      if vim.fs.root(bufnr, { 'biome.json', 'biome.jsonc' }) then return end
+      return { timeout_ms = 500, lsp_format = 'fallback' }
+    end,
     -- Map of filetype to formatters
     -- Make sure that necessary CLI tool is available
     formatters_by_ft = formatters_by_ft,
