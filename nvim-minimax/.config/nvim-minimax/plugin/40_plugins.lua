@@ -523,6 +523,8 @@ end)
 -- Set up now (not later), since 'dashboard' needs to render before first draw.
 now(function()
   add('folke/snacks.nvim')
+  local dashboard_image = require('dashboard_image') -- 'lua/dashboard_image.lua'
+  dashboard_image.setup()
   require('snacks').setup({
     bufdelete = {},
     dashboard = {
@@ -561,10 +563,10 @@ now(function()
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠉⠉⠘⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
       ]],
       },
-      sections = {
-        { section = 'header' },
-      },
+      sections = { dashboard_image.section },
     },
+    -- Used for the dashboard image; keep images out of markdown etc.
+    image = { doc = { enabled = false } },
     input = {},
     lazygit = {
       -- The default 'nvim-remote' preset opens files with `--remote-tab`, which
