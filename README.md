@@ -12,6 +12,7 @@ Config files managed with [GNU Stow](https://www.gnu.org/software/stow/). Each t
 | `git` | `.gitconfig` and global ignore file |
 | `lazygit` | lazygit config (macOS path) |
 | `nvim-minimax` | Neovim config, used through `NVIM_APPNAME=nvim-minimax` |
+| `opencode` | opencode config, theme and agents. The LiteLLM key is read from the Keychain item `litellm`, and `LITELLM_BASE_URL` is set in `~/.config/opencode/env.zsh` (not in this repo) |
 | `starship` | Prompt config |
 | `wezterm` | WezTerm config |
 | `zellij` | Zellij config, layouts and themes |
@@ -27,11 +28,11 @@ brew bundle install --file=Brewfile
 
 # Create these first. If they are missing, Stow may link a whole parent
 # folder into this repo, and other apps would then write files into it.
-mkdir -p ~/.config ~/Library/Application\ Support/lazygit
+mkdir -p ~/.config/opencode ~/Library/Application\ Support/lazygit
 
 # Preview, then link
-stow -n -v bat flashspace ghostty git lazygit nvim-minimax starship wezterm zellij zsh
-stow -v bat flashspace ghostty git lazygit nvim-minimax starship wezterm zellij zsh
+stow -n -v bat flashspace ghostty git lazygit nvim-minimax opencode starship wezterm zellij zsh
+stow -v bat flashspace ghostty git lazygit nvim-minimax opencode starship wezterm zellij zsh
 ```
 
 Stow stops if a real file already exists at a target. Back it up and move it away, then run Stow again.
