@@ -75,8 +75,6 @@ export PATH="$PATH:/Users/nillsvanlimbeek/.lmstudio/bin"
 
 # LiteLLM key for opencode, read from the macOS Keychain
 export LITELLM_API_KEY="$(security find-generic-password -s litellm -w 2>/dev/null)"
-# Machine-specific opencode settings, kept out of this repo
-[ -f "$HOME/.config/opencode/env.zsh" ] && source "$HOME/.config/opencode/env.zsh"
 
 # Keep zoxide at the end of this file
 # zoxide -> better cd

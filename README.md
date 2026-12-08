@@ -12,7 +12,7 @@ Config files managed with [GNU Stow](https://www.gnu.org/software/stow/). Each t
 | `git` | `.gitconfig` and global ignore file |
 | `lazygit` | lazygit config (macOS path) |
 | `nvim-minimax` | Neovim config, used through `NVIM_APPNAME=nvim-minimax` |
-| `opencode` | opencode config, theme and agents. The LiteLLM key is read from the Keychain item `litellm`, and `LITELLM_BASE_URL` is set in `~/.config/opencode/env.zsh` (not in this repo) |
+| `opencode` | opencode config, theme and agents. The LiteLLM key is read from the Keychain item `litellm`, and the proxy `baseURL` goes in `~/.config/opencode/opencode.jsonc` under `providers.litellm.settings` (not in this repo) |
 | `starship` | Prompt config |
 | `wezterm` | WezTerm config |
 | `zellij` | Zellij config, layouts and themes |
