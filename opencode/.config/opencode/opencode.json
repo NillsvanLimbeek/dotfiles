@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "litellm/gpt-6.1-sol",
+  "model": "litellm/gpt-6.1-terra",
   "providers": {
     "litellm": {
       "name": "LiteLLM",
