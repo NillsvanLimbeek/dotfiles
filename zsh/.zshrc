@@ -80,3 +80,19 @@ export LITELLM_API_KEY="$(security find-generic-password -s litellm -w 2>/dev/nu
 # zoxide -> better cd
 eval "$(zoxide init zsh)"
 alias cd="z"
+
+# zellij: name the tab after the AI tool in use, reset to the dir name on exit
+_zj_tab_run() {
+  local name=$1; shift
+  if [[ -n $ZELLIJ ]]; then
+    zellij action rename-tab "$name"
+    command "$@"
+    local rc=$?
+    zellij action rename-tab "${PWD:t}"
+    return $rc
+  else
+    command "$@"
+  fi
+}
+claude()   { _zj_tab_run "Claude" claude "$@"; }
+opencode() { _zj_tab_run "OpenCode" opencode "$@"; }
