@@ -202,7 +202,7 @@ nmap_leader('fr', function() Snacks.picker.recent() end,                        
 -- - `<Leader>go` - toggle 'mini.diff' overlay to show in-buffer unstaged changes
 -- - `<Leader>gd` - Git diff (hunks) picker
 -- - `<Leader>gg` - open 'lazygit'
--- - `<Leader>gt` - changed files in sidebar (replaces the explorer if open)
+-- - `<Leader>gt` - pick a git worktree, open it in a new tab with lazygit
 --
 -- Git pickers ('gb'/'gd'/'gf'/'gl'/'gL'/'gs'/'gS') use 'folke/snacks.nvim',
 -- set up in 'plugin/40_plugins.lua', matching its README default keymaps.
@@ -230,18 +230,33 @@ nmap_leader('go', '<Cmd>lua MiniDiff.toggle_overlay()<CR>',     'Toggle overlay'
 nmap_leader('gs', function() Snacks.picker.git_status() end,    'Status')
 nmap_leader('gS', function() Snacks.picker.git_stash() end,     'Stash')
 nmap_leader('gt', function()
-  -- Swap the explorer sidebar for a changed-files sidebar
-  for _, picker in ipairs(Snacks.picker.get({ source = 'explorer' })) do picker:close() end
-  Snacks.picker.git_status({
-    -- Same side as the explorer (see 'plugin/40_plugins.lua')
-    layout = { preset = 'sidebar', preview = false, layout = { position = 'right' } },
-    -- Keep the sidebar open after selecting a file, like the explorer
-    auto_close = false,
-    jump = { close = false },
-    -- Start in the list, not the search input
-    focus = 'list',
-  })
-end, 'Status (sidebar)')
+  local lines = vim.fn.systemlist({ 'git', 'worktree', 'list', '--porcelain' })
+  if vim.v.shell_error ~= 0 then
+    return vim.notify('Not inside a git repository', vim.log.levels.WARN)
+  end
+  local worktrees, current = {}, nil
+  for _, line in ipairs(lines) do
+    local path = line:match('^worktree (.+)$')
+    if path then
+      current = { path = path, branch = '(detached)' }
+      table.insert(worktrees, current)
+    end
+    local branch = line:match('^branch refs/heads/(.+)$')
+    if branch and current then current.branch = branch end
+  end
+  vim.ui.select(worktrees, {
+    prompt = 'Worktree',
+    format_item = function(wt)
+      return vim.fn.fnamemodify(wt.path, ':t') .. '  [' .. wt.branch .. ']'
+    end,
+  }, function(wt)
+    if not wt then return end
+    -- Tab-local cwd, so the other tabs stay in their own checkout
+    vim.cmd('tabnew')
+    vim.cmd.tcd(vim.fn.fnameescape(wt.path))
+    Snacks.lazygit({ cwd = wt.path })
+  end)
+end, 'Worktree in tab')
 nmap_leader('gw', '<Cmd>Git diff<CR>',                          'Working diff')
 nmap_leader('gW', '<Cmd>Git diff -- %<CR>',                     'Working diff buffer')
 
