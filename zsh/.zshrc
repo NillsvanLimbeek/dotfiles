@@ -80,6 +80,10 @@ export LITELLM_API_KEY="$(security find-generic-password -s litellm -w 2>/dev/nu
 # zoxide -> better cd
 eval "$(zoxide init zsh)"
 alias cd="z"
+# zoxide's Space-Tab completion runs an interactive fzf inside the completion
+# system, which hangs under fzf-tab (it captures completion output, so fzf has no tty).
+# Use plain directory completion instead; fzf-tab already gives you fuzzy selection.
+compdef _cd z
 
 # zellij: name the tab after the AI tool in use, reset to the dir name on exit
 _zj_tab_run() {
