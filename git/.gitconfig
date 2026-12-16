@@ -31,3 +31,9 @@
     hunk-header-decoration-style = cyan box ul
 [http]
 	cookiefile = /Users/nillsvanlimbeek/.gitcookies
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
