@@ -7,25 +7,6 @@
         {
           "apps" : [
             {
-              "bundleIdentifier" : "com.github.wez.wezterm",
-              "iconPath" : "/Applications/WezTerm.app/Contents/Resources/terminal.icns",
-              "name" : "WezTerm"
-            },
-            {
-              "bundleIdentifier" : "com.mitchellh.ghostty",
-              "iconPath" : "/Applications/Ghostty.app/Contents/Resources/Ghostty.icns",
-              "name" : "Ghostty"
-            }
-          ],
-          "display" : "Built-in Retina Display",
-          "id" : "8A7D7061-0452-4494-B207-84964E30EBCF",
-          "name" : "Coding",
-          "shortcut" : "opt+p",
-          "symbolIconName" : "apple.terminal"
-        },
-        {
-          "apps" : [
-            {
               "bundleIdentifier" : "app.zen-browser.zen",
               "iconPath" : "/Applications/Zen.app/Contents/Resources/firefox.icns",
               "name" : "Zen"
@@ -102,14 +83,16 @@
         {
           "apps" : [
             {
-              "bundleIdentifier" : "com.microsoft.VSCode",
-              "iconPath" : "/Applications/Visual Studio Code.app/Contents/Resources/Code.icns",
-              "name" : "Code"
+              "bundleIdentifier" : "com.mitchellh.ghostty",
+              "iconPath" : "/Applications/Ghostty.app/Contents/Resources/Ghostty.icns",
+              "name" : "Ghostty"
             }
           ],
           "display" : "Built-in Retina Display",
-          "id" : "CE4AEC52-F3F7-4DC7-8543-27FD7F51CD19",
-          "name" : "VsCode"
+          "id" : "69B3C2C5-78FC-4BA6-95DD-CD7908964232",
+          "name" : "Coding",
+          "openAppsOnActivation" : false,
+          "shortcut" : "opt+p"
         }
       ]
     }
