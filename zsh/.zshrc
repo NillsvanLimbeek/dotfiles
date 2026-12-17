@@ -79,7 +79,10 @@ export LITELLM_API_KEY="$(security find-generic-password -s litellm -w 2>/dev/nu
 # Keep zoxide at the end of this file
 # zoxide -> better cd
 eval "$(zoxide init zsh)"
-alias cd="z"
+# Not inside Claude Code: its shell snapshot copies aliases/functions but not
+# zoxide's chpwd hook, so `z` prints a config warning there and a fuzzy `cd`
+# can silently jump to the wrong directory.
+[[ -z $CLAUDECODE ]] && alias cd="z"
 # zoxide's Space-Tab completion runs an interactive fzf inside the completion
 # system, which hangs under fzf-tab (it captures completion output, so fzf has no tty).
 # Use plain directory completion instead; fzf-tab already gives you fuzzy selection.
