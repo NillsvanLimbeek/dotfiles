@@ -140,7 +140,12 @@ end
 -- ('bD'/'bw'/'bW' - force delete / wipeout - stay on 'mini.bufremove').
 nmap_leader('bd', bufdelete(function() Snacks.bufdelete() end),       'Delete buffer')
 nmap_leader('bo', bufdelete(function() Snacks.bufdelete.other() end), 'Delete other buffers')
-nmap_leader('bc', bufdelete(function() Snacks.bufdelete.all() end),   'Delete all buffers')
+-- 'bc' also closes all other tabpages (e.g. worktree tabs from `<Leader>gt`).
+-- The remaining tab keeps its cwd, so you stay in its worktree.
+nmap_leader('bc', bufdelete(function()
+  vim.cmd('silent! tabonly')
+  Snacks.bufdelete.all()
+end), 'Delete all buffers and tabs')
 
 -- c is for 'Code'. Common usage:
 -- - `<Leader>ca` - pick a code action to apply at the cursor (or over a visual
@@ -176,7 +181,7 @@ nmap_leader(',',       function() Snacks.picker.buffers() end,         'Buffers'
 nmap_leader('/',       function() Snacks.picker.grep() end,            'Grep')
 nmap_leader(':',       function() Snacks.picker.command_history() end, 'Command history')
 nmap_leader('e',       function()
-  -- Swap the git status sidebar (see `<Leader>gt`) for the explorer
+  -- Swap an open git status picker (`<Leader>gs`) for the explorer
   for _, picker in ipairs(Snacks.picker.get({ source = 'git_status' })) do picker:close() end
   Snacks.explorer()
 end, 'Explorer')
@@ -202,7 +207,7 @@ nmap_leader('fr', function() Snacks.picker.recent() end,                        
 -- - `<Leader>go` - toggle 'mini.diff' overlay to show in-buffer unstaged changes
 -- - `<Leader>gd` - Git diff (hunks) picker
 -- - `<Leader>gg` - open 'lazygit'
--- - `<Leader>gt` - pick a git worktree, open it in a new tab with lazygit
+-- - `<Leader>gt` - pick a git worktree, open it in a new tab
 --
 -- Git pickers ('gb'/'gd'/'gf'/'gl'/'gL'/'gs'/'gS') use 'folke/snacks.nvim',
 -- set up in 'plugin/40_plugins.lua', matching its README default keymaps.
@@ -254,7 +259,6 @@ nmap_leader('gt', function()
     -- Tab-local cwd, so the other tabs stay in their own checkout
     vim.cmd('tabnew')
     vim.cmd.tcd(vim.fn.fnameescape(wt.path))
-    Snacks.lazygit({ cwd = wt.path })
   end)
 end, 'Worktree in tab')
 nmap_leader('gw', '<Cmd>Git diff<CR>',                          'Working diff')
