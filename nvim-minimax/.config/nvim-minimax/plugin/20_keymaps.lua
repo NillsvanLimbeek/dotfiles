@@ -259,6 +259,10 @@ nmap_leader('gt', function()
     -- Tab-local cwd, so the other tabs stay in their own checkout
     vim.cmd('tabnew')
     vim.cmd.tcd(vim.fn.fnameescape(wt.path))
+    -- 'tabnew' creates an empty listed buffer that shows up as a '*' entry in
+    -- the tabline. Unlist it and wipe it as soon as a file replaces it.
+    vim.bo.buflisted = false
+    vim.bo.bufhidden = 'wipe'
   end)
 end, 'Worktree in tab')
 nmap_leader('gw', '<Cmd>Git diff<CR>',                          'Working diff')

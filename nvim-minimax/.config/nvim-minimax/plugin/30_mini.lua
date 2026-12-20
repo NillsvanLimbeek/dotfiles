@@ -169,7 +169,8 @@ end)
 
 -- Tabline. Sets `:h 'tabline'` to show all listed buffers in a line at the top.
 -- Buffers are ordered as they were created. Navigate with `[b` and `]b`.
-now(function() require('mini.tabline').setup() end)
+-- Don't show the "Tab N/M" section (e.g. for worktree tabs from `<Leader>gt`).
+now(function() require('mini.tabline').setup({ tabpage_section = 'none' }) end)
 
 -- Step one or two ============================================================
 -- Load now if Neovim is started like `nvim -- path/to/file`, otherwise - later.
