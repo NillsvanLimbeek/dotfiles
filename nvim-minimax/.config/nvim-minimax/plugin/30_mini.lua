@@ -453,8 +453,93 @@ later(function() require('mini.cursorword').setup() end)
 -- 'plugin/10_options.lua'.
 -- Also use a thin vertical bar (like 'gitsigns.nvim'/LazyVim's default) instead
 -- of the default '▒' block, which reads as visually bulkier.
+--
+-- NOTE: uses a custom source that diffs against HEAD (last commit) instead of
+-- the default Git index, so *staged* but uncommitted changes keep showing up
+-- (signs, `[h`/`]h`, overlay, statusline counts) until they are committed.
+-- Consequences:
+-- - Staged and unstaged hunks look identical. Use `<Leader>ga`/`<Leader>gA`
+--   (staged diff) or lazygit to tell them apart.
+-- - `gh` (apply) still stages via the built-in Git source, but only works for
+--   hunks not already (partially) staged; staged ones just stay visible.
+-- - `gH` (reset) resets buffer text to the *committed* version.
+-- - New files that are staged but not yet committed show as fully added.
+local diff_source_head = function()
+  local git_source = require('mini.diff').gen_source.git() -- reused for `apply_hunks`
+  local cache = {}
+
+  local get_path = function(buf_id)
+    local name = vim.api.nvim_buf_get_name(buf_id)
+    return name == '' and '' or (vim.uv.fs_realpath(name) or name)
+  end
+
+  local set_ref_text = function(buf_id)
+    if not vim.api.nvim_buf_is_valid(buf_id) then return end
+    local path = get_path(buf_id)
+    if path == '' then return end
+    local cwd, file = vim.fn.fnamemodify(path, ':h'), './' .. vim.fn.fnamemodify(path, ':t')
+    local set = vim.schedule_wrap(function(text)
+      if not vim.api.nvim_buf_is_valid(buf_id) then return end
+      pcall(MiniDiff.set_ref_text, buf_id, text and (text:gsub('\r\n', '\n')) or nil)
+    end)
+    vim.system({ 'git', 'show', 'HEAD:' .. file }, { cwd = cwd, text = true }, function(res)
+      if res.code == 0 then return set(res.stdout) end
+      -- Not in HEAD: if it's staged (new file), diff against empty text so the
+      -- whole file shows as added. Otherwise (untracked, etc.) show nothing.
+      vim.system({ 'git', 'cat-file', '-e', ':0:' .. file }, { cwd = cwd }, function(idx)
+        set(idx.code == 0 and '' or nil)
+      end)
+    end)
+  end
+
+  local stop = function(buf_id)
+    local c = cache[buf_id]
+    cache[buf_id] = nil
+    if c == nil then return end
+    for _, h in ipairs({ c.fs_event, c.timer }) do
+      pcall(function() h:stop(); h:close() end)
+    end
+  end
+
+  local attach = function(buf_id)
+    if cache[buf_id] ~= nil then return false end
+    local path = get_path(buf_id)
+    if path == '' then return false end
+    cache[buf_id] = {}
+
+    local args = { 'git', 'rev-parse', '--path-format=absolute', '--git-dir' }
+    vim.system(args, { cwd = vim.fn.fnamemodify(path, ':h'), text = true }, vim.schedule_wrap(function(res)
+      if not vim.api.nvim_buf_is_valid(buf_id) or cache[buf_id] == nil then return end
+      if res.code ~= 0 then return MiniDiff.fail_attach(buf_id) end
+
+      -- Refresh on any change in the git dir (staging rewrites 'index',
+      -- committing/checkout/reset update 'HEAD'/'index'/refs). Debounced.
+      -- NOTE: don't filter on filename - on macOS the 'index.lock' -> 'index'
+      -- rename can be reported only under the '.lock' name.
+      local fs_event, timer = vim.uv.new_fs_event(), vim.uv.new_timer()
+      -- Scheduled: timer callbacks run in a fast context (no Neovim API calls)
+      local refresh = vim.schedule_wrap(function() set_ref_text(buf_id) end)
+      fs_event:start(vim.trim(res.stdout), {}, function()
+        timer:stop()
+        timer:start(50, 0, refresh)
+      end)
+      cache[buf_id] = { fs_event = fs_event, timer = timer }
+      set_ref_text(buf_id)
+    end))
+  end
+
+  vim.api.nvim_create_autocmd('BufUnload', {
+    group = vim.api.nvim_create_augroup('minimax-diff-source-head', {}),
+    callback = function(ev) stop(ev.buf) end,
+    desc = 'Clear HEAD diff source cache',
+  })
+
+  return { name = 'git', attach = attach, detach = stop, apply_hunks = git_source.apply_hunks }
+end
+
 later(function()
   require('mini.diff').setup({
+    source = diff_source_head(),
     view = { style = 'sign', signs = { add = '▎', change = '▎', delete = '▎' } },
   })
 
